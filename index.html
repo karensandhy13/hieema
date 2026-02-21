@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Are You My Eema?</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(135deg, #ffd6e8, #fff5ba, #d0f4ff);
+      text-align: center;
+      padding-top: 120px;
+      color: #5a3e5b;
+      overflow-x: hidden;
+    }
+
+    h1 { font-size: 42px; }
+    h2 { margin-top: 30px; }
+
+    button {
+      background-color: #ffb3c6;
+      border: none;
+      padding: 15px 30px;
+      margin: 15px;
+      font-size: 18px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background-color: #ff8fab;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div id="main">
+  <h1>Hi there! 🌸</h1>
+  <h2>Are you my Eema?</h2>
+  <button onclick="startMusic(); answerEema('yes')">Yes 💖</button>
+  <button onclick="startMusic(); answerEema('no')">No 😌</button>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+  function startMusic() {
+    document.getElementById("bgMusic").play();
+  }
+
+  function answerEema(answer) {
+    if (answer === "yes") {
+      document.getElementById("main").innerHTML = `
+        <h1>Yaaay! 💕</h1>
+        <p>Firstly... your smile is the CUTEST right now 😭✨</p>
+        <h2>Are you free on 7th March?</h2>
+        <button onclick="answerDate('yes')">Yes 💃</button>
+        <button onclick="answerDate('no')">No 🙈</button>
+      `;
+    } else {
+      document.getElementById("main").innerHTML = `
+        <h1>Hehehe 😏</h1>
+        <p>If you clicked no... you're definitely my Eema because no one else gets this! 🤭</p>
+        <h2>SO... ARE YOU MY EEEMMA? 💖</h2>
+        <button onclick="answerEema('yes')">Yes 😌</button>
+      `;
+    }
+  }
+
+  function answerDate(answer) {
+    if (answer === "yes") {
+      showConfetti();
+      document.getElementById("main").innerHTML = `
+        <h1>IT'S A DATE!!! 💃✨</h1>
+        <p>We're going on a date!!!</p>
+        <p><strong>Dress Code:</strong> Dress 👗 + Shades 🕶 + Some Sass 💁‍♀️</p>
+        <p><strong>Be ready at 12 PM.</strong></p>
+        <h2>I love you, Eema 🤍</h2>
+      `;
+    } else {
+      document.getElementById("main").innerHTML = `
+        <h1>Ummm 🙈</h1>
+        <p>Could you please say yes? 🥺</p>
+        <p>Cos tickets already booked 🙈✨</p>
+        <button onclick="answerDate('yes')">Okay yes 😌💖</button>
+      `;
+    }
+  }
+
+  // Floating hearts generator
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }, 500);
+
+  // Confetti
+  function showConfetti() {
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const pieces = [];
+    for (let i = 0; i < 150; i++) {
+      pieces.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 8 + 4,
+        speed: Math.random() * 3 + 2
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#ff69b4";
+
+      pieces.forEach(p => {
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+        p.y += p.speed;
+        if (p.y > canvas.height) p.y = 0;
+      });
+
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+  }
+</script>
+
+</body>
+</html>
